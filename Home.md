@@ -56,3 +56,18 @@ for i in $ff; do
 done
 pip install torchvision
 ```
+
+Next, run this script to load libraries before using pytroch
+```
+#!/bin/sh
+GCC=gcc@5.4.0
+a0=$(spack find | grep @ | cat -n | grep "/ $GCC" | awk '{print $1}')
+lines=$(spack find | grep @ | cat | grep -c .)
+ff=$(spack find | tail -n $((lines-a0)))
+echo $ff
+for i in $ff; do
+       cmd="spack load $i % $GCC"
+       echo $cmd
+       eval $cmd
+done
+```
