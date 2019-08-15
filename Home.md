@@ -2,19 +2,37 @@ Script to build/install pytorch (and all it dependencies) on TX2:<br/><br/>
 
 ```
 #!/bin/sh
-####Prepare spack####
+echo "####spack env cleaning####"
+#rm -rf ~/.spack
+#if you are not using spack for other work, pls uncomment the line above in this part to clean env for spack
+​
+echo "####Prepare spack####"
 git clone https://github.com/spack/spack.git
 cd spack
 . share/spack/setup-env.sh 
 spack find
-####Compilers####
+spack compilers
+​
+​
+echo "####Compilers####"
 PY=python@3.5.6
 GCC=gcc@5.4.0
-####Spack prepare env####
+echo $PY
+echo $GCC
+echo "GCC version now:"
+gcc --version
+echo "####Spack prepare env####"
 spack install $GCC % gcc@4.8.5
 . share/spack/setup-env.sh
+echo "####load gcc####"
 spack load $GCC
-spack compiler find $GCC
+echo "####add compiler####"
+spack compiler find
+​
+echo "####Complier installed####"
+spack find
+spack compilers
+​
 spack install cmake % $GCC
 spack install openblas % $GCC
 spack install --yes-to-all $PY % $GCC
@@ -22,6 +40,9 @@ spack load $PY
 spack install py-numpy  ^ $PY % $GCC
 spack install py-pyyaml  ^ $PY % $GCC
 spack install py-pip ^ $PY % $GCC
+​
+spack find
+​
 a0=$(spack find | grep @ | cat -n | grep "/ $GCC" | awk '{print $1}')
 lines=$(spack find | grep @ | cat | grep -c .)
 ff=$(spack find | tail -n $((lines-a0)))
@@ -31,7 +52,8 @@ for i in $ff; do
        echo $cmd
        eval $cmd
 done
-####compile & install pytorch####
+​
+echo "####compile & install pytorch####"
 cd ..
 git clone --recursive https://github.com/pytorch/pytorch
 cd pytorch
