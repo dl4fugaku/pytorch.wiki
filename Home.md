@@ -79,9 +79,11 @@ done
 pip install torchvision
 ```
 
-Next, run this script to load libraries before using pytroch
+Next, run this script from the installation directory to load libraries before using pytroch
 ```
 #!/bin/sh
+cd spack
+. share/spack/setup-env.sh
 GCC=gcc@5.4.0
 a0=$(spack find | grep @ | cat -n | grep "/ $GCC" | awk '{print $1}')
 lines=$(spack find | grep @ | cat | grep -c .)
