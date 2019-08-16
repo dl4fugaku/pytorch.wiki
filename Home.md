@@ -66,7 +66,7 @@ export USE_DISTRIBUTED=0
 export USE_SYSTEM_NCCL=0
 export BUILD_CAFFE2_OPS=0
 export MAX_JOBS=16
-#python setup.py install --user
+python setup.py install --user
 a0=$(spack find | grep @ | cat -n | grep "/ $GCC" | awk '{print $1}')
 lines=$(spack find | grep @ | cat | grep -c .)
 ff=$(spack find | tail -n $((lines-a0)))
